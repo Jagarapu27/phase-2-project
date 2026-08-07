@@ -54,6 +54,8 @@ namespace Picklr.Models
                     Name = "Beginner Open Play",
                     Description = "Drop-in open play for new players. No experience needed.",
                     Fee = 10.00m,
+                    Capacity = 20,
+                    ProgramDate = new DateTime(2026, 8, 11, 0, 0, 0, DateTimeKind.Local),
                     AvailableDays = "Monday,Wednesday,Friday",
                     ClubID = 1
                 },
@@ -63,6 +65,8 @@ namespace Picklr.Models
                     Name = "Intermediate Clinic",
                     Description = "Weekly skill-building clinic led by a certified coach.",
                     Fee = 25.00m,
+                    Capacity = 15,
+                    ProgramDate = new DateTime(2026, 8, 18, 0, 0, 0, DateTimeKind.Local),
                     AvailableDays = "Tuesday,Thursday",
                     ClubID = 1
                 },
@@ -72,6 +76,8 @@ namespace Picklr.Models
                     Name = "Advanced Tournament",
                     Description = "Competitive round-robin tournament for rated players.",
                     Fee = 40.00m,
+                    Capacity = 30,
+                    ProgramDate = new DateTime(2026, 8, 25, 0, 0, 0, DateTimeKind.Local),
                     AvailableDays = "Saturday,Sunday",
                     ClubID = 2
                 },
@@ -81,6 +87,8 @@ namespace Picklr.Models
                     Name = "Picklr Social",
                     Description = "Casual weekend social play, all levels welcome.",
                     Fee = 0.00m,
+                    Capacity = 50,
+                    ProgramDate = new DateTime(2026, 8, 9, 0, 0, 0, DateTimeKind.Local),
                     AvailableDays = "Saturday",
                     ClubID = 2
                 },
@@ -90,6 +98,8 @@ namespace Picklr.Models
                     Name = "Picklr 101",
                     Description = "The program is designed for the beginners.",
                     Fee = 10.00m,
+                    Capacity = 25,
+                    ProgramDate = new DateTime(2026, 8, 14, 0, 0, 0, DateTimeKind.Local),
                     AvailableDays = "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday",
                     ClubID = 3
                 }
@@ -103,6 +113,8 @@ namespace Picklr.Models
                     FirstName = "Alice",
                     LastName = "Smith",
                     Email = "alice@picklr.com",
+                    Password = "PicklrAdmin1!",
+                    Phone = "",
                     Role = "Admin"
                 },
                 new AppUser
@@ -111,6 +123,8 @@ namespace Picklr.Models
                     FirstName = "Bob",
                     LastName = "Jones",
                     Email = "bob@picklr.com",
+                    Password = "PicklrClient1!",
+                    Phone = "",
                     Role = "Client"
                 }
             );

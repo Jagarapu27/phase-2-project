@@ -37,6 +37,14 @@ namespace Picklr.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult AddEdit(Club club)
         {
+            // Server-side duplicate check — this runs even when JavaScript is
+            // disabled, so the [Remote] client-side check is backed up by the
+            // server. Without this, a duplicate name could be saved with JS off.
+            var duplicate = context.Clubs
+                .Any(c => c.Name == club.Name && c.ClubID != club.ClubID);
+            if (duplicate)
+                ModelState.AddModelError("Name", "This club name already exists.");
+
             if (ModelState.IsValid)
             {
                 if (club.ClubID == 0)
@@ -52,6 +60,17 @@ namespace Picklr.Areas.Admin.Controllers
             // Validation failed — redisplay the form
             ViewBag.Action = (club.ClubID == 0) ? "Add" : "Edit";
             return View(club);
+        }
+
+        // Remote validation: checks whether the club name already exists.
+        // Called via AJAX by the [Remote] attribute on Club.Name.
+        [AcceptVerbs("GET", "POST")]
+        public IActionResult CheckClubName(string name, int? clubId)
+        {
+            var exists = context.Clubs
+                .Any(c => c.Name == name && c.ClubID != clubId);
+
+            return Json(!exists);
         }
 
         // GET /Admin/Club/Delete/3 — confirmation page

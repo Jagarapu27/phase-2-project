@@ -40,6 +40,14 @@ namespace Picklr.Areas.Admin.Controllers
         {
             program.AvailableDays = string.Join(",", days ?? Array.Empty<string>());
 
+            // Server-side duplicate check — this runs even when JavaScript is
+            // disabled, so the [Remote] client-side check is backed up by the
+            // server. Without this, a duplicate name could be saved with JS off.
+            var duplicate = context.Programs
+                .Any(p => p.Name == program.Name && p.ProgramID != program.ProgramID);
+            if (duplicate)
+                ModelState.AddModelError("Name", "This program name already exists.");
+
             if (ModelState.IsValid)
             {
                 if (program.ProgramID == 0)
@@ -52,9 +60,21 @@ namespace Picklr.Areas.Admin.Controllers
                 return RedirectToAction("List"); // PRG
             }
 
+            // Validation failed — reload dropdown data and redisplay the form
             ViewBag.Action = (program.ProgramID == 0) ? "Add" : "Edit";
             ViewBag.Clubs = context.Clubs.OrderBy(c => c.Name).ToList();
             return View(program);
+        }
+
+        // Remote validation: checks whether the program name already exists.
+        // Called via AJAX by the [Remote] attribute on PicklrProgram.Name.
+        [AcceptVerbs("GET", "POST")]
+        public IActionResult CheckProgramName(string name, int? programId)
+        {
+            var exists = context.Programs
+                .Any(p => p.Name == name && p.ProgramID != programId);
+
+            return Json(!exists);
         }
 
         [HttpGet]

@@ -48,10 +48,13 @@
 
     <main>
         @RenderBody()
-        @RenderSection("scripts", required: false)
     </main>
 
     <footer class="mt-4 py-3 border-top text-center text-muted">
         <p>&copy; @DateTime.Now.Year Picklr Admin Portal</p>
     </footer>
 </div>
+
+@section scripts {
+    @RenderSection("scripts", required: false)
+}

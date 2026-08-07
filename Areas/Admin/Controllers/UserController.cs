@@ -36,6 +36,14 @@ namespace Picklr.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult AddEdit(AppUser user)
         {
+            // Server-side duplicate check — this runs even when JavaScript is
+            // disabled, so the [Remote] client-side check is backed up by the
+            // server. Without this, a duplicate email could be saved with JS off.
+            var duplicate = context.Users
+                .Any(u => u.Email == user.Email && u.UserID != user.UserID);
+            if (duplicate)
+                ModelState.AddModelError("Email", "Email already exists.");
+
             if (ModelState.IsValid)
             {
                 if (user.UserID == 0)
@@ -50,6 +58,17 @@ namespace Picklr.Areas.Admin.Controllers
 
             ViewBag.Action = (user.UserID == 0) ? "Add" : "Edit";
             return View(user);
+        }
+
+        // Remote validation: checks whether the email already exists.
+        // Called via AJAX by the [Remote] attribute on AppUser.Email.
+        [AcceptVerbs("GET", "POST")]
+        public IActionResult CheckEmail(string email, int? userId)
+        {
+            var exists = context.Users
+                .Any(u => u.Email == email && u.UserID != userId);
+
+            return Json(!exists);
         }
 
         [HttpGet]

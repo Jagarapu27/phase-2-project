@@ -1,3 +1,3 @@
 # Picklr - Phase 2
 
-Team Leader: Vuha Likitha Jagarapu
+Team Leader: Vuha Likitha Jagarapu 

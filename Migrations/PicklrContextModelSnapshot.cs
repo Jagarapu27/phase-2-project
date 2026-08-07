@@ -29,9 +29,20 @@ namespace Picklr.Migrations
 
                     b.Property<string>("FirstName")
                         .IsRequired()
+                        .HasMaxLength(30)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Phone")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -41,7 +52,7 @@ namespace Picklr.Migrations
 
                     b.HasKey("UserID");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
 
                     b.HasData(
                         new
@@ -50,6 +61,8 @@ namespace Picklr.Migrations
                             Email = "alice@picklr.com",
                             FirstName = "Alice",
                             LastName = "Smith",
+                            Password = "PicklrAdmin1!",
+                            Phone = "",
                             Role = "Admin"
                         },
                         new
@@ -58,6 +71,8 @@ namespace Picklr.Migrations
                             Email = "bob@picklr.com",
                             FirstName = "Bob",
                             LastName = "Jones",
+                            Password = "PicklrClient1!",
+                            Phone = "",
                             Role = "Client"
                         });
                 });
@@ -70,6 +85,7 @@ namespace Picklr.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Location")
@@ -78,11 +94,12 @@ namespace Picklr.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(60)
                         .HasColumnType("TEXT");
 
                     b.HasKey("ClubID");
 
-                    b.ToTable("Clubs");
+                    b.ToTable("Clubs", (string)null);
 
                     b.HasData(
                         new
@@ -118,11 +135,15 @@ namespace Picklr.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Capacity")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("ClubID")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
                         .IsRequired()
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("Fee")
@@ -130,59 +151,73 @@ namespace Picklr.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ProgramDate")
                         .HasColumnType("TEXT");
 
                     b.HasKey("ProgramID");
 
                     b.HasIndex("ClubID");
 
-                    b.ToTable("Programs");
+                    b.ToTable("Programs", (string)null);
 
                     b.HasData(
                         new
                         {
                             ProgramID = 1,
                             AvailableDays = "Monday,Wednesday,Friday",
+                            Capacity = 20,
                             ClubID = 1,
                             Description = "Drop-in open play for new players. No experience needed.",
                             Fee = 10.00m,
-                            Name = "Beginner Open Play"
+                            Name = "Beginner Open Play",
+                            ProgramDate = new DateTime(2026, 8, 11, 0, 0, 0, 0, DateTimeKind.Local)
                         },
                         new
                         {
                             ProgramID = 2,
                             AvailableDays = "Tuesday,Thursday",
+                            Capacity = 15,
                             ClubID = 1,
                             Description = "Weekly skill-building clinic led by a certified coach.",
                             Fee = 25.00m,
-                            Name = "Intermediate Clinic"
+                            Name = "Intermediate Clinic",
+                            ProgramDate = new DateTime(2026, 8, 18, 0, 0, 0, 0, DateTimeKind.Local)
                         },
                         new
                         {
                             ProgramID = 3,
                             AvailableDays = "Saturday,Sunday",
+                            Capacity = 30,
                             ClubID = 2,
                             Description = "Competitive round-robin tournament for rated players.",
                             Fee = 40.00m,
-                            Name = "Advanced Tournament"
+                            Name = "Advanced Tournament",
+                            ProgramDate = new DateTime(2026, 8, 25, 0, 0, 0, 0, DateTimeKind.Local)
                         },
                         new
                         {
                             ProgramID = 4,
                             AvailableDays = "Saturday",
+                            Capacity = 50,
                             ClubID = 2,
                             Description = "Casual weekend social play, all levels welcome.",
                             Fee = 0.00m,
-                            Name = "Picklr Social"
+                            Name = "Picklr Social",
+                            ProgramDate = new DateTime(2026, 8, 9, 0, 0, 0, 0, DateTimeKind.Local)
                         },
                         new
                         {
                             ProgramID = 5,
                             AvailableDays = "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday",
+                            Capacity = 25,
                             ClubID = 3,
                             Description = "The program is designed for the beginners.",
                             Fee = 10.00m,
-                            Name = "Picklr 101"
+                            Name = "Picklr 101",
+                            ProgramDate = new DateTime(2026, 8, 14, 0, 0, 0, 0, DateTimeKind.Local)
                         });
                 });
 
@@ -215,7 +250,7 @@ namespace Picklr.Migrations
 
                     b.HasKey("ReservationID");
 
-                    b.ToTable("Reservations");
+                    b.ToTable("Reservations", (string)null);
                 });
 
             modelBuilder.Entity("Picklr.Models.PicklrProgram", b =>

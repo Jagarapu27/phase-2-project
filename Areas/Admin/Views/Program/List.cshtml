@@ -12,6 +12,8 @@
         <tr>
             <th>Name</th>
             <th>Club</th>
+            <th>Capacity</th>
+            <th>Program Date</th>
             <th>Available Days</th>
             <th>Fee</th>
             <th></th>
@@ -24,6 +26,8 @@
             <tr>
                 <td>@program.Name</td>
                 <td>@program.Club?.Name</td>
+                <td>@program.Capacity</td>
+                <td>@program.ProgramDate.ToString("MM/dd/yyyy")</td>
                 <td>@string.Join(", ", program.AvailableDays.Split(',', StringSplitOptions.RemoveEmptyEntries))</td>
                 <td>@program.Fee.ToString("C")</td>
                 <td>

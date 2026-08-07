@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Mvc;
+using Picklr.Validation;
 
 namespace Picklr.Models
 {
@@ -11,9 +13,18 @@ namespace Picklr.Models
         public int ProgramID { get; set; }
 
         [Required(ErrorMessage = "Please enter a program name.")]
+        [Remote("CheckProgramName", "Program", "Admin", AdditionalFields = nameof(ProgramID), ErrorMessage = "This program name already exists.")]
         public string Name { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "Please enter a description.")]
+        [StringLength(500, MinimumLength = 10, ErrorMessage = "Description must be between 10 and 500 characters.")]
         public string Description { get; set; } = string.Empty;
+
+        [Range(2, 100, ErrorMessage = "Capacity must be between 2 and 100.")]
+        public int Capacity { get; set; }
+
+        [FutureDate]
+        public DateTime ProgramDate { get; set; }
 
         [Range(0, 10000, ErrorMessage = "Fee must be between 0 and 10000.")]
         public decimal Fee { get; set; }
